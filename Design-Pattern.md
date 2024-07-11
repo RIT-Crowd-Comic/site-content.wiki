@@ -35,10 +35,10 @@ const hidden = isItemHidden ? styles.hidden : ''; // assume isItemHidden is an e
 const Panel = (props) => {
     return (
         <div>
-            <Image src="/path/to/image" className={styles.preview} />
+            <div src="/path/to/image" className={styles.style1}></div>
 
             { /* Multiple classes can be specified using templated strings */ }
-            <svg className={`${styles.hookSvg} ${hidden}`}>...</svg>
+            <svg className={`${styles.style2} ${hidden}`}>...</svg>
         </div>
     );
 }
