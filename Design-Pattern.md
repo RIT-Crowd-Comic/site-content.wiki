@@ -1,3 +1,5 @@
+Ideally, all Logic code should be contained within its respective React component (with the exception of utility functions in /src/utils.ts).
+
 ## File Structure
 We are using the Next.js App router, which treats directories and subdirectories as router endpoints.
 
