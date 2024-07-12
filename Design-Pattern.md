@@ -55,7 +55,9 @@ const Panel = (props) => {
 
 ### `<Image>` instead of `<img>`
 `<Image>` is also a React component that must have a default value for the width and height.
+
 ```tsx 
+// Example
 <Image src="../images/people/photos/Travis_Stodter" /> 
 ```
 
