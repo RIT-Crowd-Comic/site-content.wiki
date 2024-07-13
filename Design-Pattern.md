@@ -5,10 +5,12 @@ We are using the Next.js App router, which treats directories and subdirectories
 
 ```jsx
 
-public/                                  // Contains all the static assets accessible with a base URL (ex: ../images/logo.png)
+public/                                  // Contains all the static assets accessible with a base URL 
+                                         // (ex: ../images/logo.png)
   images/
     logo.png
-    _people/                             // Files with an underscore prefix indicates a private file/folder that cannot be routed or publicly accessed 
+    _people/                             // Files with an underscore prefix indicates a private 
+                                         // file/folder that cannot be routed or publicly accessed 
 
 
 src/
