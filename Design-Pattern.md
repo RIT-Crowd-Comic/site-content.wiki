@@ -67,9 +67,8 @@ const Panel = (props) => {
 
 ```tsx 
 // Example
-<Image src="../images/people/photos/Travis_Stodter" /> 
+<Image src="../images/people/photos/Travis_Stodter" alt="Travis Stodter" width={300} height={300} /> 
 ```
-
 
 `fill={true} // {true} | {false}` is a Boolean for the Image component that lets the image fill the entire parent element. This is especially helpful when the width and height are unknown. By default, the image would stretch if no styling was applied.
 
