@@ -1,6 +1,4 @@
-# Bootstrap
-
-## Media Queries
+# Media Queries
 Bootstrap has 6 default breakpoints that help build website responsiveness. Each breakpoint represents a subset of commonly used dimensions for electronic devices and viewport sizes.
 ```html
 Breakpoint        | Class infix  | Dimensions
