@@ -4,6 +4,13 @@ Ideally, all Logic code should be contained within its respective React componen
 We are using the Next.js App router, which treats directories and subdirectories as router endpoints.
 
 ```jsx
+
+public/                                  // Contains all the static assets accessible with a base URL (ex: ../images/logo.png)
+  images/
+    logo.png
+    _people/                             // Files with an underscore prefix indicates a private file/folder that cannot be routed or publicly accessed 
+
+
 src/
   app/                                   // Contains all server-side rendered components.
                                          // SSR cannot have events/interactions (i.e. buttons)
