@@ -123,7 +123,7 @@ The team experimented with alternative libraries, such as FabricJS, however we c
 **How It Works (NOTE THAT IF STATEMENT IS USED AT TOP OF ALL MOUSE FUNCTIONS TO MAKE SURE NOTHING HAPPENS WHEN ACTIVE LAYER IS LOCKED):**
 * onMouseDown (only runs if area has been selected, otherwise nothing happens)
   * On first time transforming (`!isTransforming`)
-    * Erases selected area from original rasterized canvas layer
+    * Erases selected area from original rasterized canvas layer then readds selected area to active layer
     * Defines temp bounds and selected area variables based on selection info and then updates transform info and raster info with those variables (for future transforming)
     * Since useStates are not updated immediately, uses temp variables to see what action the user is performing
   * ELSE
