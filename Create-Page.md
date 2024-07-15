@@ -12,8 +12,8 @@ The team experimented with alternative libraries, such as FabricJS, however we c
 * useEffect(() => {}, []) runs only once, after the initial page render, as specified by the empty square brackets ([]).
 
 Variables:
-view: A reference to the PaperJS project's view on the user's screen
-canvasProject: The currently active PaperJS project
-backgroundLayerReference: Reference object for the background layer
-layer1Reference: Reference object for the 1st layer
-layer2Reference: Reference object for the 2nd layer
+* view: A reference to the PaperJS project's view on the user's screen
+* canvasProject: The currently active PaperJS project
+* backgroundLayerReference: Reference object for the background layer
+* layer1Reference: Reference object for the 1st layer
+* layer2Reference: Reference object for the 2nd layer
