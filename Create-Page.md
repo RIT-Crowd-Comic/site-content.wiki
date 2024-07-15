@@ -11,7 +11,7 @@ The team experimented with alternative libraries, such as FabricJS, however we c
 * The useEffect function is used in order to setup the project.  It is here that we set any necessary references as well as initialize the PaperJS project
 * useEffect(() => {}, []) runs only once, after the initial page render, as specified by the empty square brackets ([]).
 
-Variables:
+**Variables:**
 * view: A reference to the PaperJS project's view on the user's screen
 * canvasProject: The currently active PaperJS project
 * backgroundLayerReference: Reference object for the background layer
