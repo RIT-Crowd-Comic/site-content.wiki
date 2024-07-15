@@ -22,6 +22,131 @@ The team experimented with alternative libraries, such as FabricJS, however we c
 * The Tool() class is a container that holds all of the necessary mouse/touch event handlers to make our various paint program tools work. Whenever we want to implement a new paint tool, we use a Tool class.
 * Only one tool is active at a time. When it is necessary to switch tools, we call the activate() method that is on the Tool we want to use.
 
+<details>
+<summary>Shape Tool</summary>
+
+**Variables (NOTE THAT SOME VARIABLES ARE REACT HOOKS AKA useState SO THEY PERSIST AMONG DIFFERENT MOUSE FUNCTIONS):**
+* `shapeOptionsEnabled` - boolean used to determine if shape tool selection is displayed and interactable (used in findSelected() function that handles activating tools)
+* `shapeBorderColor` - string used to specify the color of the shape border
+* `shapeFillColor` - string used to specify fill color of the shape
+* `shapeBorderWidth` - integer used to specify how thick the border surrounding the shape is
+* `dashedBorder` - boolean used to determine if the shape should have a dashed border
+* `startPoint` - point where user first clicks their mouse (beginning of shape creation)
+* `endPoint` - point where user releases their mouse (end of shape creation)
+* `shapeStates` - enum with all different possible shape options (rect, line, ellipse)
+* `shapeSelected` - integer used with above enum to find which shape option user has selected
+* `currentShape` - current potential shape being created
+* `mouseDragged` - boolean to check if user dragged their mouse (created shape)
+* `shapeTool` - the tool itself (used to run mouse functions) 
+
+**Functions:**
+* `clearStates()` - resets shape states back to their initial values
+* `drawShape()` - draws created shape to the screen based on shape options selected
+* Finds which shape the user has chosen and creates a path that matches
+* Sets the path’s style to the user’s chosen style (fillColor, strokeColor, strokeWidth, dashedBorder)
+
+**How It Works (NOTE THAT IF STATEMENT IS USED AT TOP OF ALL MOUSE FUNCTIONS TO MAKE SURE NOTHING HAPPENS WHEN ACTIVE LAYER IS LOCKED):**
+* onMouseDown
+  * Sets where user clicks as start and end point of selection
+  * Defines and draws currentShape to screen
+* onMouseDrag
+  * Removes last child of active layer (otherwise dragging mouse shows multiple shapes)
+  * Updates created shape according to where user drags their mouse
+  * Defines and draws currentShape to screen
+  * setsMouseDragged to true
+* onMouseUp
+  * AND mouse was dragged
+    * Gets rid of previous temporary shape using canvasProject.activeLayer.lastChild.remove()
+    * Finishes drawing shape (with final endPoint)
+  * Resets shape states (regardless of if mouse was dragged)
+
+</details>
+
+<details>
+<summary>Selection Tool</summary>
+
+**Variables (NOTE THAT SOME VARIABLES ARE REACT HOOKS AKA useState SO THEY PERSIST AMONG DIFFERENT MOUSE FUNCTIONS):**
+* `startSelectPoint` - point where user begins selection (fist clicks their mouse)
+* `endSelectPoint` - point where user ends selection (releases their mouse)
+* `selectionInfo` - array of information about selection to be passed onto the transform tool (shown bounds/rect + selectedArea)
+* `rasterInfo` - array of information about rasters to be passed onto the transform tool (in this case the rasterized canvas layer itself)
+* `selectMouseDragged` - boolean to check if user dragged mouse (aka selected an area)
+* `areaSelected` - boolean to check if user has already selected an area (helps with errors when reselecting an area)
+* `selectTool` - the tool itself (used to run mouse functions) 
+
+**Functions:**
+* `resetSelectStates()` - resets all select state variables after selection is done (note that this doesn’t include areaSelected as it needs to persist in the transform tool)
+* `drawSelectedArea()` - Creates rect that shows the area selected and draws it to the screen
+* Also sets up rect to remove on next mouse release (so it does not persist upon reselecting or changing tools)
+
+**How It Works (NOTE THAT IF STATEMENT IS USED AT TOP OF ALL MOUSE FUNCTIONS TO MAKE SURE NOTHING HAPPENS WHEN ACTIVE LAYER IS LOCKED):**
+* onMouseDown
+  * Sets where user clicks as start and end point of selection
+* onMouseDrag
+  * If an area had been previously selected, removes last child of active layer (otherwise dragging selection shows multiple rects)
+  * Updates selected area of canvas according to where user drags their mouse and draws that to the screen (updates necessary booleans as well)
+* onMouseUp
+  * If user has selected an area (`selectMouseDragged` is true)
+    * AND active layer is not empty
+      * Finishes drawing rect of selected area (with final `endSelectPoint`)
+      * Gets selected area through translations from canvas coordinates to pixel coordinates (needed for subraster function)
+      * Updates `selectionInfo` array with info needed to pass onto transform tool
+    * AND active layer is empty
+      * Doesn’t get selected area, instead resets areaSelected and selectionInfo
+    * FOR BOTH
+      * Resets selection states
+
+**Additional Notes:**
+* Upon first activation of the select tool (in select else if of findSelected() function which can be found under the FUNCTIONS section)
+  * Rasterize is called when select tool (done so canvas does not need to be rasterized again upon transforming)
+  * Clears previous selection and sets selected property to false if user has been transforming and new area has been selected
+  * Resets any previous states (selectionInfo & areaSelected)
+* `setAreaSelected(false)` is called upon multiple times when changing tools and clearing layer
+* `getSubRaster(rect)` copies the specified area of the raster as a new raster placed in the same place as the original raster. (find more info on Rasters here: http://paperjs.org/reference/raster/)
+</details>
+
+<details>
+<summary>Transform Tool (WIP: CURRENT STATE)</summary>
+
+**Variables (NOTE THAT SOME VARIABLES ARE REACT HOOKS AKA useState SO THEY PERSIST AMONG DIFFERENT MOUSE FUNCTIONS):**
+* `selectionInfo` - array of information about selection (shown bounds/rect + selectedArea)
+* `rasterInfo` - array of information about rasters 
+* `isTransforming` -  boolean to check if user has already been transforming (only runs on first activation of transform tool, used for selected area set up)
+* `transformInfo` - array of information needed for transform (shown bounds of selected area)
+* `transformAction` - string describing action the user is doing (moving, resizing, rotating, etc.)
+* `transformTool` - the tool itself (used to run mouse functions) 
+
+**Functions:**
+* `clearSelection()` - Checks if previously was transforming and resets rasterInfo accordingly
+* `clearAreaSelected(selection: paper.Path.Rectangle)` - gets the area selected and erases that area from the original rasterized canvas layer
+
+**How It Works (NOTE THAT IF STATEMENT IS USED AT TOP OF ALL MOUSE FUNCTIONS TO MAKE SURE NOTHING HAPPENS WHEN ACTIVE LAYER IS LOCKED):**
+* onMouseDown (only runs if area has been selected, otherwise nothing happens)
+  * On first time transforming (`!isTransforming`)
+    * Erases selected area from original rasterized canvas layer
+    * Defines temp bounds and selected area variables based on selection info and then updates transform info and raster info with those variables (for future transforming)
+    * Since useStates are not updated immediately, uses temp variables to see what action the user is performing
+  * ELSE
+    * Checks what transform action the user is performing and then sets the action accordingly
+    * “Moving” action is set if user clicks inside selected area
+* onMouseDrag (only runs if area has been selected, otherwise nothing happens)
+  * If user is moving (aka transformAction == “moving”)
+    * Sets isTransforming to true
+    * Moves bounds and selected area position to where the user moves their mouse (with event.point)
+    * Sets selected area as true to display selection box to screen
+* onMouseUp
+  * Resets transform action back to “none”
+
+**Additional Notes:**
+* Upon first activation of the transform tool (in transform else if of `findSelected()` function which can be found under the FUNCTIONS section)
+* Clears previous selection and sets selected property to false if user has selected new area
+* Resets any previous states (`transformInfo` & `isTransforming`)
+* `clearSelection()` is called upon multiple times when changing tools and clearing layer
+* `setIsTransforming(false)` is called upon clearing layer
+
+
+</details>
+
 ## Layers
 * Layers are implemented through paperJS in an array of Layer objects. In this project, we keep a named reference to each layer instead of iterating through the array for ease of use.
 * Only one Layer can be active at a time. When a layer is active. any draw functions called will apply to that layer only. You can activate a layer by calling the activate() function on whichever layer you want to make active.
