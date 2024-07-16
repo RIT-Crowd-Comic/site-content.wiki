@@ -30,3 +30,7 @@ _Do not forcefully push the change if it fails the checks!_
 Before creating a pull-request, it is always good practice to use Lint in the Visual Studio Code to check for errors. Enter `npm lint:fix` in the terminal to check your code.
 
 Details regarding lint errors and warnings are also available on the PR checks where it provides potential areas of concern. You may rerun failed checks after making the suggested change or manually review and resolve the issue.
+
+***
+
+**Link to Back-End Repo:**
