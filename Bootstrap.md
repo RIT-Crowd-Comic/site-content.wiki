@@ -1,3 +1,31 @@
+# Common Classes
+## Navbar 
+
+## Footer
+
+
+
+## Default Colors
+primary
+warning
+Success
+Danger
+Info
+
+
+## Buttons
+You can put the .btn button on either a <button> element, <a> or <input> element.
+Card
+
+## Flex boxes 
+
+## Grid Layouts
+Layout Multiple columns that will scale smoothly and responsively
+Use any number from 1-12. Max 12 columns widthwise 
+Use sm, md, lg , etc. for breakpoints according to screen size. It tells you at what size the screen will change responsively. 
+
+container vs container-fluid
+
 ##  Media Queries
 Bootstrap has 6 default breakpoints that help build website responsiveness. Each breakpoint represents a subset of commonly used dimensions for electronic devices and viewport sizes.
 ```html
