@@ -21,13 +21,13 @@ ESLint is a configurable JavaScript linter that helps find and fix code errors. 
 
 ## All Checks Must Pass Before Merging
 
-To prevent errors and merge conflicts, all checks must pass before merging. This ensures the most recent changes is up to date with the main branch and prevent merge conflicts. You shouldn’t be able to push local changes until all checks are passed.
+To prevent errors and merge conflicts, all checks must pass before merging. This ensures the most recent changes are up to date with the main branch and prevents merge conflicts. You shouldn’t be able to push local changes until all checks are passed.
 
 _Do not forcefully push the change if it fails the checks!_
 
 ## Use Lint to Check for Errors & Warnings
 
-Before creating a pull-request, it is always good practice to use Lint in the Visual Studio Code to check for errors. Enter `npm lint:fix` in the terminal to check your code.
+Before creating a pull-request, it is always good practice to use Lint in the Visual Studio Code to check for errors. Enter `npm run lint:fix` in the terminal to check your code.
 
 Details regarding lint errors and warnings are also available on the PR checks where it provides potential areas of concern. You may rerun failed checks after making the suggested change or manually review and resolve the issue.
 
