@@ -1,24 +1,51 @@
 # Common Classes
+
+Component Classes
 ## Navbar 
+
+`.navbar` 
+Creates the base for the navigation bar. 
+
+`.nav .navbar-nav`
+Used on a <ul> container that contains the list items(pages) with links inside a navigation bar.
+
+`.navbar-toggle` 
+Styles the button that should open the navbar menu on small screens. Often indicated as a toggle-able hamburger menu icon.
+
 
 ## Footer
 
 
 ## Buttons
-You can put the .btn button on either a <button> element, <a> or <input> element.
-Card
+You can put the `.btn` button on either a `<button>` element, `<a>` or `<input>` element.
+
+## Utility Classes
+
 
 ## Flex boxes 
 
-## Grid Layouts
+## Grid Classes 
 Layout multiple columns that will scale smoothly and responsively
-Use any number from 1-12. Max 12 columns width-wise
+The grid system spans from 1-12 columns.
 
 Use sm, md, lg , etc. for breakpoints according to screen size. It tells you at what size the screen will change responsively. 
 
-container vs container-fluid
+### container vs container-fluid
 
-##  Media Queries
+Fixed width container whose width is dependent on the screen size with default margins.
+
+Container-fluid means that the container spans the entire width of the screen.
+
+### row
+
+Container for responsive columns
+
+### .col-*-*	
+
+Responsive grid (span 1-12 column)
+
+
+##  Breakpoints 
 Bootstrap has 6 default breakpoints that help build website responsiveness. Each breakpoint represents a subset of commonly used dimensions for electronic devices and viewport sizes.
 ```html
 Breakpoint        | Class infix  | Dimensions       // No media query for `xs` since this is the default
