@@ -33,9 +33,9 @@ The team experimented with alternative libraries, such as FabricJS, however we c
 * `penColor` - string used to specify the color of the pen brush
 
 **How it Works:** 
-* `penTool.current.onMouseDown`
+* `penTool.current.onMouseDown()`
   * Creates a new penPath and sets it's drawing attributes to what has been specified in the penOptions component
-* `penTool.current.onMouseDrag`
+* `penTool.current.onMouseDrag()`
   * Adds the user's current mouse position to penPath in order to continue drawing
 
 </details>
