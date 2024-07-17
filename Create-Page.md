@@ -25,14 +25,14 @@ The team experimented with alternative libraries, such as FabricJS, however we c
 <details>
 <summary>Pen Tool</summary>
 
-**Variables:
+**Variables:**
 * `penTool` - paperJS tool object that handles canvas interactions
 * `penOptionsEnabled` - boolean used to determine if pen tool selection is displayed and interactable (used in findSelected() function that handles activating tools)
 * `penPath` - a paper.Path object that holds point data of where the user's mouse moves to when using the pen
 * `penSize` - integer used to specify the size of the pen brush
 * `penColor` - string used to specify the color of the pen brush
 
-**How it Works: 
+**How it Works:** 
 * `penTool.current.onMouseDown`
   * Creates a new penPath and sets it's drawing attributes to what has been specified in the penOptions component
 * `penTool.current.onMouseDrag`
