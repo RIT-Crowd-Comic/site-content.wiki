@@ -19,10 +19,9 @@ Styles the button that should open the navbar menu on small screens. Often indic
 ## Buttons
 You can put the `.btn` button on either a `<button>` element, `<a>` or `<input>` element.
 
-## Utility Classes
+## Flexbox
 
-
-## Flex boxes 
+Focuses on the content
 
 ## Grid Classes 
 Layout multiple columns that will scale smoothly and responsively
@@ -30,11 +29,13 @@ The grid system spans from 1-12 columns.
 
 Use sm, md, lg , etc. for breakpoints according to screen size. It tells you at what size the screen will change responsively. 
 
+Compared to Flexbox, grids focus on the layout first.
+
 ### container vs container-fluid
 
 Fixed width container whose width is dependent on the screen size with default margins.
 
-Container-fluid means that the container spans the entire width of the screen.
+*-fluid means that the container( or any element) spans the entire width of the screen.
 
 ### row
 
@@ -65,3 +66,5 @@ Extra extra large | xxl          | ≥1400px          // Larger Desktop
 
 ## Documentation
 https://getbootstrap.com/docs/5.0/getting-started/introduction/
+
+https://bootstrapshuffle.com/classes
