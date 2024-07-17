@@ -67,7 +67,7 @@ The team experimented with alternative libraries, such as FabricJS, however we c
 </details>
 
 <details>
-<summary>Fill Tool</summary>
+<summary>Fill Tool (WIP)</summary>
 
 **Variables:**
 * `fillTool` - paperJS tool object that handles canvas interactions
