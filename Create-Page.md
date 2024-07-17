@@ -67,6 +67,21 @@ The team experimented with alternative libraries, such as FabricJS, however we c
 </details>
 
 <details>
+<summary>Fill Tool</summary>
+
+**Variables:**
+* `fillTool` - paperJS tool object that handles canvas interactions
+* `fillOptionsEnabled` - boolean used to determine if the fill tools section is displayed and interactable
+* `fillColor` - string used to specify the color of the fill tool
+
+**How It Works**
+* `fillTool.current.onMouseDown()`
+  * Creates a rectangle the size of the canvas and fills it with the color specified by the user in the fillOptions component
+
+</details>
+
+
+<details>
 <summary>Shape Tool</summary>
 
 **Variables (NOTE THAT SOME VARIABLES ARE REACT HOOKS AKA useState SO THEY PERSIST AMONG DIFFERENT MOUSE FUNCTIONS):**
