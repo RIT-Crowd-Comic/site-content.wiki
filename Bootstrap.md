@@ -38,7 +38,7 @@ Grid is a two-dimensional layout model system that places components into rows a
 Use sm, md, lg, etc. for default breakpoints, which tell you at what size the screen will change responsively. 
 
 
-## Bootstrap
+## Bootstrap Grid
 It's important to note that Bootstrap's Grid system is made with Flexbox. The difference between Bootstrap and Flexbox/CSS Grid is that you can create a grid using only HTML, while you need both HTML and CSS for Flexbox and CSS Grid. Bootstrap spans 1-12 columns width-wise, which means there can be up to twelve grid columns on a single horizontal block. Bootstrap also has six default responsive breakpoints(sm, md, lg, etc.), Sass variables and mixins, and many more predefined classes.
 
 ### container vs container-fluid
@@ -51,7 +51,7 @@ The container class creates fixed-width containers whose width is dependent on t
 
 Container for responsive columns
 
-### .col
+### col
 
 In grids, all content goes to columns. 
 
