@@ -41,6 +41,32 @@ The team experimented with alternative libraries, such as FabricJS, however we c
 </details>
 
 <details>
+<summary>Eraser Tool</summary>
+
+**Variables (NOTE THAT SOME VARIABLES ARE REACT HOOKS AKA useState SO THEY PERSIST AMONG DIFFERENT MOUSE FUNCTIONS):**
+* `eraserPath` - a Path() object that holds the drawn user path that is to be erased
+* `eraserSize` - determines the radius of the erased path
+* `tmpGroup` - a Group() that holds the current active layer to be masked over
+* `mask` - a Group() with eraserPath as the clip mask and tmpGroup as the base
+
+
+**How It Works (NOTE THAT IF STATEMENT IS USED AT TOP OF ALL MOUSE FUNCTIONS TO MAKE SURE NOTHING HAPPENS WHEN ACTIVE LAYER IS LOCKED):**
+* onMouseDown 
+  * Instantiates the tmpGroup, making the entire active layer a child of it
+  * Creates the mask object and assigns [eraserPath,tmpGroup] as children
+* onMouseDrag 
+  * Adds points from the mouseMove event to the eraserPath
+* onMouseUp
+  * Rasterizes the layer
+  * Clears TmpGroup and Mask
+
+**Additional Notes:**
+* This tool rasterizes the entire layer for optimization purposes. Once you erase, you can't further edit any vector objects you had in that layer.
+
+
+</details>
+
+<details>
 <summary>Shape Tool</summary>
 
 **Variables (NOTE THAT SOME VARIABLES ARE REACT HOOKS AKA useState SO THEY PERSIST AMONG DIFFERENT MOUSE FUNCTIONS):**
@@ -161,32 +187,6 @@ The team experimented with alternative libraries, such as FabricJS, however we c
 * Resets any previous states (`transformInfo` & `isTransforming`)
 * `clearSelection()` is called upon multiple times when changing tools and clearing layer
 * `setIsTransforming(false)` is called upon clearing layer
-
-
-</details>
-
-<details>
-<summary>Eraser Tool</summary>
-
-**Variables (NOTE THAT SOME VARIABLES ARE REACT HOOKS AKA useState SO THEY PERSIST AMONG DIFFERENT MOUSE FUNCTIONS):**
-* `eraserPath` - a Path() object that holds the drawn user path that is to be erased
-* `eraserSize` - determines the radius of the erased path
-* `tmpGroup` - a Group() that holds the current active layer to be masked over
-* `mask` - a Group() with eraserPath as the clip mask and tmpGroup as the base
-
-
-**How It Works (NOTE THAT IF STATEMENT IS USED AT TOP OF ALL MOUSE FUNCTIONS TO MAKE SURE NOTHING HAPPENS WHEN ACTIVE LAYER IS LOCKED):**
-* onMouseDown 
-  * Instantiates the tmpGroup, making the entire active layer a child of it
-  * Creates the mask object and assigns [eraserPath,tmpGroup] as children
-* onMouseDrag 
-  * Adds points from the mouseMove event to the eraserPath
-* onMouseUp
-  * Rasterizes the layer
-  * Clears TmpGroup and Mask
-
-**Additional Notes:**
-* This tool rasterizes the entire layer for optimization purposes. Once you erase, you can't further edit any vector objects you had in that layer.
 
 
 </details>
