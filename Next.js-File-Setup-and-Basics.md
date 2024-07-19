@@ -9,7 +9,7 @@ TypeScript is a superset of JavaScript. Designed for large-scale web application
 
 ### TypeScript vs JavaScript 
 
-As previously mentioned, TypeScript is a superset of JavaScript, which means that JavaScript code could be easily converted into TypeScript by changing the file extensions from .js to .ts. JavaScript libraries are also supported by TypeScript.
+Since TypeScript is a superset of JavaScript, JavaScript code can be easily converted into TypeScript by changing the file extensions from .js to .ts. JavaScript libraries are also supported by TypeScript.
 
 ```html
 Feature        | TypeScript                                      | JavaScript
