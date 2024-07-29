@@ -15,3 +15,6 @@ Optionally run the linter to see errors before testing.
 npm run lint
 npm run dev
 ```
+
+### .env file
+Set up your `.env` file. This file does not exist when you clone the repo, so create it by duplicating `example.env` and renaming it to `.env`.
