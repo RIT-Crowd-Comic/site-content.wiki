@@ -125,7 +125,7 @@ The team experimented with alternative libraries, such as FabricJS, however we c
 <summary>Selection Tool</summary>
 
 **Variables (NOTE THAT SOME VARIABLES ARE REACT HOOKS AKA useState SO THEY PERSIST AMONG DIFFERENT MOUSE FUNCTIONS):**
-* `startSelectPoint` - point where user begins selection (fist clicks their mouse)
+* `startSelectPoint` - point where user begins selection (first clicks their mouse)
 * `endSelectPoint` - point where user ends selection (releases their mouse)
 * `selectionInfo` - array of information about selection to be passed onto the transform tool (shown bounds/rect + selectedArea)
 * `rasterInfo` - array of information about rasters to be passed onto the transform tool (in this case the rasterized canvas layer itself)
@@ -135,7 +135,7 @@ The team experimented with alternative libraries, such as FabricJS, however we c
 
 **Functions:**
 * `resetSelectStates()` - resets all select state variables after selection is done (note that this doesn’t include areaSelected as it needs to persist in the transform tool)
-* `drawSelectedArea()` - Creates rect that shows the area selected and draws it to the screen
+* `drawSelectedArea()` - creates rect that shows the area selected and draws it to the screen
 * Also sets up rect to remove on next mouse release (so it does not persist upon reselecting or changing tools)
 
 **How It Works (NOTE THAT IF STATEMENT IS USED AT TOP OF ALL MOUSE FUNCTIONS TO MAKE SURE NOTHING HAPPENS WHEN ACTIVE LAYER IS LOCKED):**
@@ -165,7 +165,7 @@ The team experimented with alternative libraries, such as FabricJS, however we c
 </details>
 
 <details>
-<summary>Transform Tool (WIP: CURRENT STATE)</summary>
+<summary>Transform Tool</summary>
 
 **Variables (NOTE THAT SOME VARIABLES ARE REACT HOOKS AKA useState SO THEY PERSIST AMONG DIFFERENT MOUSE FUNCTIONS):**
 * `selectionInfo` - array of information about selection (shown bounds/rect + selectedArea)
@@ -173,33 +173,64 @@ The team experimented with alternative libraries, such as FabricJS, however we c
 * `isTransforming` -  boolean to check if user has already been transforming (only runs on first activation of transform tool, used for selected area set up)
 * `transformInfo` - array of information needed for transform (shown bounds of selected area)
 * `transformAction` - string describing action the user is doing (moving, resizing, rotating, etc.)
+* `oppositeCorner` - point the selected area is scaled from
+* `prevOppCornerName` - name of previous corner opposite to one clicked (used for flipping selection)
+* `oppCornerName` - name of current corner opposite to one clicked (used for flipping selection)
+* `transformMouseDragged` - boolean to check if user dragged mouse
+* `scaleFactorX` - number the selection is multiplied by horizontally when resizing
+* `scaleFactorY` - number the selection is multiplied by vertically when resizing
+* `hitOptions` - object containing specifics of the hit-test (what to check for, the tolerance, etc.)
 * `transformTool` - the tool itself (used to run mouse functions) 
 
 **Functions:**
-* `clearSelection()` - Checks if previously was transforming and resets rasterInfo accordingly
+* `clearSelection()` - checks if previously was transforming and resets rasterInfo and any other states accordingly
 * `clearAreaSelected(selection: paper.Path.Rectangle)` - gets the area selected and erases that area from the original rasterized canvas layer
+* `findOppositeCorner(pointHit: paper.Point, rectToCheck: paper.Path.Rectangle)` - checks which corner was hit, then returns the name and point of the opposite corner
 
 **How It Works (NOTE THAT IF STATEMENT IS USED AT TOP OF ALL MOUSE FUNCTIONS TO MAKE SURE NOTHING HAPPENS WHEN ACTIVE LAYER IS LOCKED):**
 * onMouseDown (only runs if area has been selected, otherwise nothing happens)
-  * On first time transforming (`!isTransforming`)
-    * Erases selected area from original rasterized canvas layer then readds selected area to active layer
-    * Defines temp bounds and selected area variables based on selection info and then updates transform info and raster info with those variables (for future transforming)
-    * Since useStates are not updated immediately, uses temp variables to see what action the user is performing
-  * ELSE
-    * Checks what transform action the user is performing and then sets the action accordingly
-    * “Moving” action is set if user clicks inside selected area
+  * Runs a hit test to check if point clicked is on the area selected
+  * If the hit test returns a HitResult object (selected area was hit)
+    * AND segment or bounds of selected area was hit
+      * Sets transform action to resizing
+      * Resets scale factors
+      * Finds and sets opposite corner info (`prevOppCornerName` and `oppositeCorner`)
+    * AND fill (inside) of the selected area was hit
+      * Sets transform action to moving
+  * ELSE (if the hit test returns null aka selected area was not hit)
+    * Sets transform action to rotating
 * onMouseDrag (only runs if area has been selected, otherwise nothing happens)
   * If user is moving (aka transformAction == “moving”)
-    * Sets isTransforming to true
+    * Sets `isTransforming` to true
     * Moves bounds and selected area position to where the user moves their mouse (with event.point)
-    * Sets selected area as true to display selection box to screen
+  * If user is resizing (aka transformAction == "resizing")
+    * Sets necessary booleans as true (`isTransforming` & `transformMouseDragged`)
+    * Calculates and sets scale factors
+    * Adjusts selection box and sets current opposite corner name
+  * If user is rotating (aka transformAction == "rotating")
+    * Sets necessary booleans as true (`isTransforming` & `transformMouseDragged`)
+    * Calculates angle for rotating based on user mouse drag
+    * Rotates selected area based on calculated angle
 * onMouseUp
+  * If previously resizing (aka transformAction == "resizing" && transformMouseDragged)
+    * Scales selected area size
+    * Handles flipping selection
+      * Only changes bounds if the user has not flipped the selection (prevOppCornerName == prevOppCornerName)
+      * Changes both raster and bounds if user has flipped the selection (does nothing if no corner was found aka rotated before scaling)
+        * Compares the strings of the current and previous opposite corner and flips accordingly depending on what changed (top vs bottom, left vs right)
+    * Resets states used when resizing
+  * If previously rotating (aka transformAction == "rotating" && transformMouseDragged)
+    * Resets `transformMouseDragged` to false
   * Resets transform action back to “none”
 
 **Additional Notes:**
 * Upon first activation of the transform tool (in transform else if of `findSelected()` function which can be found under the FUNCTIONS section)
-* Clears previous selection and sets selected property to false if user has selected new area
-* Resets any previous states (`transformInfo` & `isTransforming`)
+   * Clears previous selection and sets selected property to false if user has selected new area
+   * Resets any previous states (`transformInfo`
+  * On first time transforming (`!isTransforming`)
+    * Gets rid of shown selection bounds (dashed rect used for selecting an area)
+    * Erases selected area from original rasterized canvas layer then readds selected area to active layer
+    * Defines temp bounds and selected area variables based on selection info and then updates transform info and raster info with those variables (for future transforming)
 * `clearSelection()` is called upon multiple times when changing tools and clearing layer
 * `setIsTransforming(false)` is called upon clearing layer
 
