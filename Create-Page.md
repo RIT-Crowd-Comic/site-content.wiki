@@ -201,14 +201,13 @@ The team experimented with alternative libraries, such as FabricJS, however we c
     * Sets transform action to rotating
 * onMouseDrag (only runs if area has been selected, otherwise nothing happens)
   * If user is moving (aka transformAction == “moving”)
-    * Sets `isTransforming` to true
     * Moves bounds and selected area position to where the user moves their mouse (with event.point)
   * If user is resizing (aka transformAction == "resizing")
-    * Sets necessary booleans as true (`isTransforming` & `transformMouseDragged`)
+    * Sets necessary booleans as true (`transformMouseDragged`)
     * Calculates and sets scale factors
     * Adjusts selection box and sets current opposite corner name
   * If user is rotating (aka transformAction == "rotating")
-    * Sets necessary booleans as true (`isTransforming` & `transformMouseDragged`)
+    * Sets necessary booleans as true (`transformMouseDragged`)
     * Calculates angle for rotating based on user mouse drag
     * Rotates selected area based on calculated angle
 * onMouseUp
@@ -231,6 +230,7 @@ The team experimented with alternative libraries, such as FabricJS, however we c
     * Gets rid of shown selection bounds (dashed rect used for selecting an area)
     * Erases selected area from original rasterized canvas layer then readds selected area to active layer
     * Defines temp bounds and selected area variables based on selection info and then updates transform info and raster info with those variables (for future transforming)
+    * Sets `isTransforming` to true 
 * `clearSelection()` is called upon multiple times when changing tools and clearing layer
 * `setIsTransforming(false)` is called upon clearing layer
 
