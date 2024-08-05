@@ -214,7 +214,7 @@ The team experimented with alternative libraries, such as FabricJS, however we c
   * If previously resizing (aka transformAction == "resizing" && transformMouseDragged)
     * Scales selected area size
     * Handles flipping selection
-      * Only changes bounds if the user has not flipped the selection (prevOppCornerName == prevOppCornerName)
+      * Only changes bounds if the user has not flipped the selection (prevOppCornerName == oppCornerName)
       * Changes both raster and bounds if user has flipped the selection (does nothing if no corner was found aka rotated before scaling)
         * Compares the strings of the current and previous opposite corner and flips accordingly depending on what changed (top vs bottom, left vs right)
     * Resets states used when resizing
