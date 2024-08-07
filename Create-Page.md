@@ -121,6 +121,38 @@ The team experimented with alternative libraries, such as FabricJS, however we c
 
 </details>
 
+
+<details>
+<summary>Text Tool</summary>
+
+**Variables:**
+* `textOptionsEnabled` - boolean used to determine if the text tools section is displayed and interactible
+* `textFont` - string that determines the font family of the text being printed to the layer (supports default fonts as well as any imported fonts
+* `textSize` - integer that determines the size of the text
+* `textFontWeight` - string that determines the font weight of the text being printed to the layer (can only be normal, bold, or italic)
+* `textAlign` - string that determines the justification/alignment of the text being printed to the layer (can only be left, center, or right)
+* `textColor` - string that determines the color of the text being printed to the layer
+* `textTool` - the tool itself (used to run mouse functions)
+* `textPath` - text drawn to the canvas (PointText)
+* `textToolTyperReference` - reference to the textarea element (used to show an editable text form to the screen)
+* `isWriting` - boolean that determines what state writing is in
+* `startTextPoint` - point to draw the text starting at
+
+**How It Works**
+* onMouseDown
+  * First click (or !isWriting)
+    * Starts writing process (sets `isWriting` to true)
+    * Sets up textarea and points for the writing process
+    * Creates a textarea element for the user to write in and sets up a ref to it
+    * Adds that textarea element to the DOM
+  * Second click (or isWriting)
+    * Hides the textarea element
+    * Sets the content written inside the textarea element as the text to draw to the screen (`textPath`) and then removes the textarea element
+    * Draws the user's writing to the layer using `textPath`
+    * Resets `isWriting` to false as the user is no longer writing
+
+</details>
+
 <details>
 <summary>Selection Tool</summary>
 
