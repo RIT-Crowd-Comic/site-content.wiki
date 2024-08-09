@@ -34,3 +34,4 @@ Details regarding lint errors and warnings are also available on the PR checks w
 ***
 
 **Link to Back-End Repo:**
+[crowd-comic-back-end](https://github.com/RIT-Crowd-Comic/crowd-comic-back-end/wiki)
